@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DINGO, la app de los últimos 50 metros</title>
+<meta name="description" content="El mapa dice que llegaste. DINGO te dice por dónde entras, dónde te paras, cuánto te falta y dónde entregas.">
+<meta name="theme-color" content="#060b18">
+<meta property="og:title" content="DINGO, la app de los últimos 50 metros">
+<meta property="og:description" content="El mapa dice que llegaste. Tú no. DINGO te lleva hasta la puerta.">
+<meta property="og:image" content="https://miguelin777.github.io/dingo-web/medios/portada-dia.jpg">
+<meta property="og:url" content="https://miguelin777.github.io/dingo-web/">
+<meta property="og:type" content="website">
+<link rel="icon" href="medios/perro.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="de-noche">
+
+<div class="ruta" aria-hidden="true"><div class="ruta-linea"></div><img class="ruta-perro" src="medios/perro.svg" alt=""></div>
+
+<header class="barra">
+  <a class="barra-logo" href="#inicio" aria-label="DINGO, inicio">
+    <img class="logo-claro" src="medios/logo-claro.svg" alt="DINGO">
+    <img class="logo-oscuro" src="medios/logo.svg" alt="" aria-hidden="true">
+  </a>
+  <div class="reloj" id="reloj" role="img" aria-label="Reloj de la entrega de ejemplo">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="13.2" r="7.8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4.2l2.7 1.9M9.5 2.8h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b id="reloj-num">5:00</b><span id="reloj-txt">para entregar</span>
+  </div>
+  <a class="boton boton-chico" href="#video" data-magnetic>Ver el video</a>
+</header>
+
+<main>
+  <!-- ============ INICIO ============ -->
+  <section class="inicio" id="inicio">
+    <div class="ancho inicio-rejilla">
+      <div class="inicio-texto">
+        <p class="aviso aparece-al-cargar" style="--d:80ms"><i class="punto"></i>Si repartes, ya te pasó</p>
+        <h1 class="titular gigante sube-al-cargar" style="--d:160ms">El mapa dice que llegaste. <span class="serif">Tú no.</span></h1>
+        <p class="bajada aparece-al-cargar" style="--d:720ms">DINGO es la app de los últimos 50 metros: lo que pasa entre que el mapa te suelta y la puerta se abre.</p>
+        <div class="acciones aparece-al-cargar" style="--d:860ms">
+          <a class="boton" href="#video" data-magnetic>Ver el video</a>
+          <a class="enlace" href="#pasos">Cómo te lleva hasta la puerta</a>
+        </div>
+      </div>
+      <div class="inicio-escena aparece-al-cargar" style="--d:520ms">
+        <div class="marco" id="marco-inicio">
+          <video src="medios/problema.mp4" poster="medios/portada-problema.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        </div>
+        <p class="pie-escena">Situación de ejemplo, sacada del video</p>
+      </div>
+    </div>
+    <div class="cinta-caja" aria-hidden="true">
+      <div class="cinta" style="--t:38s">
+        <div class="fila"><span>¿Por cuál entrada?</span><span class="contorno">¿Dónde dejo la moto?</span><span>¿Quién me abre?</span><span class="contorno">¿Torre A o torre B?</span><span>¿Y si no contesta?</span><span class="contorno">¿Piden pase?</span></div>
+        <div class="fila"><span>¿Por cuál entrada?</span><span class="contorno">¿Dónde dejo la moto?</span><span>¿Quién me abre?</span><span class="contorno">¿Torre A o torre B?</span><span>¿Y si no contesta?</span><span class="contorno">¿Piden pase?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EL PROBLEMA ============ -->
+  <section class="problema" id="problema">
+    <div class="ancho">
+      <p class="manifiesto" id="manifiesto">Llegar es fácil. Lo difícil empieza cuando el mapa te suelta frente a una barda. No ves la entrada, en la caseta piden pase, el cliente no contesta y la moto se queda sola a media calle. Y mientras buscas, el reloj no se detiene.</p>
+    </div>
+    <div class="tarde" id="tarde">
+      <div class="ancho tarde-caja">
+        <p class="tarde-reloj"><span id="tarde-num">+2:51</span> tarde</p>
+        <h2 class="tarde-titulo" id="tarde-titulo">Tarde.</h2>
+        <p class="tarde-sub" data-entra>Y el retraso queda a tu nombre.</p>
+        <p class="fuente" data-entra style="--o:1">Así lo cuentan repartidores de paquetería de la Ciudad de México en un <a href="https://bajoelvolcanx.buap.mx/index.php/bajovolc/article/view/870" target="_blank" rel="noopener">estudio de 2026</a>: el tiempo que se va en casetas y accesos se registra como falla suya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOS DATOS ============ -->
+  <section class="datos" id="datos">
+    <div class="ancho">
+      <h2 class="titular" data-sube>Lo mismo, medido de <span class="serif">tres formas.</span></h2>
+      <ul class="cifras">
+        <li data-entra>
+          <p class="cifra-lugar">Seattle</p>
+          <p class="cifra-num"><span class="rd-grupo" data-valor="28"></span><i>%</i></p>
+          <p class="cifra-que">del viaje de una paquetería se va, en promedio, en buscar dónde pararse.</p>
+          <a class="cifra-fuente" href="https://urbanfreightlab.com/wp-content/uploads/2023/04/CV-parking-cruising.pdf" target="_blank" rel="noopener">Universidad de Washington, 2020</a>
+        </li>
+        <li data-entra style="--o:1">
+          <p class="cifra-lugar">Londres</p>
+          <p class="cifra-num"><span class="rd-grupo" data-valor="62"></span><i>%</i></p>
+          <p class="cifra-que">de la ronda de paquetería llega a hacerse caminando.</p>
+          <a class="cifra-fuente" href="https://eprints.lancs.ac.uk/id/eprint/87226" target="_blank" rel="noopener">Allen y otros, 2018</a>
+        </li>
+        <li data-entra style="--o:2">
+          <p class="cifra-lugar">Querétaro</p>
+          <p class="cifra-num"><span class="rd-grupo" data-valor="80"></span><i>%</i></p>
+          <p class="cifra-que">del turno de reparto, o más, pasa con el vehículo parado.</p>
+          <a class="cifra-fuente" href="https://www.gob.mx/cms/uploads/attachment/file/826095/Guia_Tecnica_Bahias_de_Carga_y_Descarga_05.05.23_ok.pdf" target="_blank" rel="noopener">GIZ, SEDATU y SEMARNAT, 2023</a>
+        </li>
+      </ul>
+      <p class="nota" data-entra>Son mediciones en camionetas de reparto y paquetería, no en motos. Las ponemos porque dicen lo mismo en tres ciudades distintas.</p>
+      <p class="remate" data-sube>La entrega se decide en los últimos 50 metros.</p>
+    </div>
+  </section>
+
+  <!-- ============ AMANECE ============ -->
+  <section class="amanece" id="amanece">
+    <div class="amanece-pegado">
+      <p class="amanece-a">Mismo lugar.</p>
+      <p class="amanece-b">Ahora, con <img src="medios/logo.svg" alt="DINGO"></p>
+    </div>
+  </section>
+
+  <!-- ============ LOS 50 METROS ============ -->
+  <section class="pista" id="pasos">
+    <div class="pegado">
+      <div class="ancho pasos-rejilla">
+        <div class="pasos-texto">
+          <h2 class="titular">Los últimos <span class="serif">50 metros,</span> paso por paso.</h2>
+          <ol class="pasos-lista" id="pasos-lista">
+            <li data-t="0.02"><b>Por dónde entras</b><span>La entrada buena y lo que piden para pasar: caseta, registro, identificación.</span></li>
+            <li data-t="0.26"><b>Dónde te paras</b><span>Un punto para dejar la moto que ya quedó guardado de la vez anterior.</span></li>
+            <li data-t="0.44"><b>Cuánto te falta</b><span>Los metros que te quedan a pie, contados hasta la puerta.</span></li>
+            <li data-t="0.73"><b>Dónde entregas</b><span>La puerta correcta. Entregas, y el lugar se queda guardado para la próxima.</span></li>
+          </ol>
+          <p class="pasos-ayuda">Baja despacio: el perrito camina contigo.</p>
+        </div>
+        <div class="pasos-escena">
+          <div class="marco marco-claro">
+            <video id="pasos-video" muted playsinline preload="auto" poster="medios/portada-pasos.jpg" data-h="medios/pasos-scrub.mp4" data-v="medios/pasos-scrub-v.mp4"></video>
+          </div>
+          <div class="pasos-barra" aria-hidden="true"><i id="pasos-avance"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EL VIDEO ============ -->
+  <section class="video" id="video">
+    <div class="ancho">
+      <h2 class="titular" data-sube>Míralo en <span class="serif">un minuto.</span></h2>
+      <div class="cine abre" id="cine">
+        <video id="cine-video" playsinline preload="none" poster="medios/mock-portada.webp" data-h="medios/dingo.mp4" data-v="medios/dingo-vertical.mp4" data-ph="medios/mock-portada.webp" data-pv="medios/portada-vertical.jpg"></video>
+        <button class="cine-play" id="cine-play" type="button" data-magnetic aria-label="Reproducir el video con sonido">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.200z" fill="currentColor"/></svg>
+          <span>Reproducir con sonido</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TU DÍA ============ -->
+  <section class="dia" id="dia">
+    <div class="ancho">
+      <h2 class="titular" data-sube>Y te ayuda con <span class="serif">el día completo.</span></h2>
+
+      <article class="tramo">
+        <div class="tramo-texto">
+          <h3 data-sube>Pegas el mensaje y se llena solo.</h3>
+          <p data-entra>Copias lo que te mandó el cliente por WhatsApp y DINGO separa la dirección, la hora y las señas para llegar. Esas señas te salen justo cuando las ocupas, en los últimos metros.</p>
+        </div>
+        <div class="tramo-escena" data-entra>
+          <div class="tel"><img src="medios/app-revisa.webp" alt="Pantalla de DINGO con una entrega nueva ya llena" loading="lazy"></div>
+          <img class="pieza pieza-a" data-flota="0.12" src="medios/pieza-senas.webp" alt="Tarjeta de la app: se llenó con lo que pegaste" loading="lazy">
+        </div>
+      </article>
+
+      <article class="tramo tramo-volteado">
+        <div class="tramo-texto">
+          <h3 data-sube>Te propone el orden de tus entregas.</h3>
+          <p data-entra>Metes las paradas del día, tocas "Sugerir un orden" y las acomoda para que des menos vueltas. Si algo no te cuadra, las mueves tú.</p>
+          <p class="antes-despues" data-entra><span><b class="rd-grupo" data-valor="26"></b> min</span><i aria-hidden="true"></i><span class="verde"><b class="rd-grupo" data-valor="22"></b> min</span></p>
+          <p class="nota" data-entra>Es lo que calcula la app para las cuatro paradas del ejemplo. Todavía no es un resultado medido en la calle.</p>
+        </div>
+        <div class="tramo-escena" data-entra>
+          <div class="tel"><img src="medios/app-ruta2.webp" alt="Pantalla Ruta del día con el orden sugerido" loading="lazy"></div>
+          <img class="pieza pieza-b" data-flota="-0.1" src="medios/pieza-ahorro.webp" alt="Tarjeta de la app: ahorras unos 4 minutos y 1.9 kilómetros" loading="lazy">
+        </div>
+      </article>
+
+      <article class="tramo">
+        <div class="tramo-texto">
+          <h3 data-sube>Tu espera también cuenta.</h3>
+          <p data-entra>Un mapa te dice nueve minutos. DINGO te dice veinticinco, porque suma lo que esperas en el negocio y lo que tardas en los últimos metros. Así sabes de verdad a qué hora terminas.</p>
+        </div>
+        <div class="tramo-escena" data-entra>
+          <div class="tel"><img src="medios/app-hoy.webp" alt="Pantalla Hoy de DINGO con el tiempo para terminar" loading="lazy"></div>
+          <img class="pieza pieza-c" data-flota="0.1" src="medios/pieza-tiempo.webp" alt="Tarjeta de la app: 25 minutos para terminar, con espera, trayecto y últimos metros" loading="lazy">
+        </div>
+      </article>
+
+      <p class="remate remate-claro" data-sube>Te rinde más el día. Más entregas, o más tiempo con tu familia.</p>
+    </div>
+  </section>
+
+  <!-- ============ LO QUE VIENE ============ -->
+  <section class="viene" id="viene">
+    <div class="ancho">
+      <p class="en-obra" data-entra><i class="punto punto-gris"></i>En desarrollo, todavía no está en la app</p>
+      <h2 class="titular" data-sube>Lo que <span class="serif">viene.</span></h2>
+      <div class="viene-rejilla">
+        <div class="viene-grande" data-entra>
+          <h3>Tu equipo comparte cada entrada.</h3>
+          <p>Lo que aprende un repartidor en un lugar, lo saben todos los del mismo negocio la siguiente vez.</p>
+        </div>
+        <div class="viene-chica" data-entra style="--o:1"><h3>Panel para tu negocio</h3><p>Para ver cómo le fue a cada entrega del día.</p></div>
+        <div class="viene-chica" data-entra style="--o:2"><h3>Cobro y corte del día</h3><p>Cuánto cobró cada quien, sin contarlo a mano.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <section class="cierre" id="cierre">
+    <div class="renglones" aria-hidden="true">
+      <p class="renglon" data-cruza="-1">Ding. Ya llegó. Ding. Ya llegó.</p>
+      <p class="renglon renglon-verde" data-cruza="1">Hasta la puerta. Hasta la puerta.</p>
+    </div>
+    <div class="ancho cierre-caja">
+      <h2 class="titular" data-sube>Hecha en Querétaro, para quien <span class="serif">entrega.</span></h2>
+      <p class="bajada" data-entra>DINGO está en pruebas. Las pantallas que ves traen datos de ejemplo.</p>
+      <a class="boton" href="#video" data-magnetic data-entra style="--o:1">Volver a ver el video</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-fijo">
+    <div class="pie-arriba">
+      <p>Los últimos 50 metros,<br>para quien entrega en Latinoamérica.</p>
+      <ul>
+        <li>Mapas: © OpenStreetMap, OpenMapTiles y OpenFreeMap.</li>
+        <li>Música del video: Deep Urban, de Eugenio Mininni (Mixkit).</li>
+        <li>Tomas de calle del video: Mixkit.</li>
+      </ul>
+    </div>
+    <img class="pie-logo" src="medios/logo-claro.svg" alt="DINGO">
+  </div>
+</footer>
+
+<div class="cur-punto" aria-hidden="true"></div><div class="cur-aro" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
