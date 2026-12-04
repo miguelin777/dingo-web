@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DINGO, la app de los últimos 50 metros</title>
-<meta name="description" content="Deja de perder tiempo en los últimos 50 metros. DINGO te dice por dónde entras, dónde te paras, cuánto te falta y dónde entregas.">
+<meta name="description" content="DINGO es la app para esas entregas donde no sabes por dónde es. Te da los tips de acceso y de entrada de cada lugar y te ayuda con tus rutas, para que dejes de perder tiempo en los últimos 50 metros.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="DINGO, la app de los últimos 50 metros">
 <meta property="og:description" content="Deja de perder tiempo en los últimos 50 metros. DINGO te lleva hasta la puerta.">
@@ -46,9 +46,9 @@
       </div>
     </div>
     <div class="vitrina aparece-al-cargar" id="escenario" style="--d:520ms">
-      <div class="tel tel-lado tel-izq" data-flota="0.07"><img src="medios/app-hoy.webp" alt="Pantalla Hoy de DINGO, con el tiempo para terminar"></div>
-      <div class="tel tel-centro"><img src="medios/app-llegada.webp" alt="Pantalla de llegada de DINGO, con el punto de parada y la entrada"></div>
-      <div class="tel tel-lado tel-der" data-flota="-0.07"><img src="medios/app-ruta2.webp" alt="Pantalla Ruta del día de DINGO, con el orden sugerido"></div>
+      <div class="tel tel-lado tel-izq" data-flota="0.07"><video src="medios/tel-guia.mp4" poster="medios/tel-guia.webp" autoplay muted loop playsinline preload="auto" aria-label="La guía de DINGO: el mapa avanza y avisa la siguiente vuelta"></video></div>
+      <div class="tel tel-centro"><video src="medios/tel-llegada2.mp4" poster="medios/tel-llegada2.webp" autoplay muted loop playsinline preload="auto" aria-label="Los últimos metros en DINGO: dónde te detienes, por dónde entras y dónde entregas"></video></div>
+      <div class="tel tel-lado tel-der" data-flota="-0.07"><video src="medios/tel-ruta.mp4" poster="medios/tel-ruta.webp" autoplay muted loop playsinline preload="auto" aria-label="La Ruta del día de DINGO acomodando las paradas en un mejor orden"></video></div>
       <img class="pieza vit-a" data-flota="0.16" src="medios/pieza-tiempo.webp" alt="">
       <img class="pieza vit-b" data-flota="-0.14" src="medios/pieza-ahorro.webp" alt="">
     </div>
@@ -57,6 +57,23 @@
         <div class="fila"><span>¿Por cuál entrada?</span><span class="contorno">¿Dónde dejo la moto?</span><span>¿Quién me abre?</span><span class="contorno">¿Torre A o torre B?</span><span>¿Y si no contesta?</span><span class="contorno">¿Piden pase?</span></div>
         <div class="fila"><span>¿Por cuál entrada?</span><span class="contorno">¿Dónde dejo la moto?</span><span>¿Quién me abre?</span><span class="contorno">¿Torre A o torre B?</span><span>¿Y si no contesta?</span><span class="contorno">¿Piden pase?</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ QUÉ ES ============ -->
+  <section class="quees" id="que-es">
+    <div class="ancho quees-rejilla">
+      <div class="quees-frase">
+        <p class="etiqueta" data-entra>Qué es DINGO</p>
+        <h2 class="titular" data-sube>La app para esas entregas donde <span class="ancha">no sabes por dónde es.</span></h2>
+        <p class="bajada" data-entra>Te da los tips de acceso y de entrada de cada lugar para que dejes de perder tiempo. Y te ayuda con tus rutas, para que el día te cueste menos esfuerzo.</p>
+      </div>
+      <ol class="quees-lista">
+        <li data-entra><b>Tips de acceso y de entradas</b><span>Por dónde entras, dónde dejas la moto, qué piden en la caseta y cuál es la puerta. Te salen cuando vas llegando.</span></li>
+        <li data-entra style="--o:1"><b>Pegas lo que te mandaron</b><span>El mensaje, la ubicación o la liga de Maps. La entrega se llena sola y ya no marcas punto por punto.</span></li>
+        <li data-entra style="--o:2"><b>Te da la ruta por dónde ir</b><span>Acomoda tus paradas en un mejor orden y te guía por calles hasta cada una.</span></li>
+        <li data-entra style="--o:3"><b>Dejas tu recomendación</b><span>Al entregar guardas cómo se entra, y la próxima vez ese tip ya te está esperando.</span><em class="chip"><i class="punto punto-gris"></i>Compartirla con otros repartidores, en desarrollo</em></li>
+      </ol>
     </div>
   </section>
 
@@ -175,7 +192,7 @@
           <p data-entra>Copias lo que te mandó el cliente por WhatsApp y DINGO separa la dirección, la hora y las señas para llegar. Esas señas te salen justo cuando las ocupas, en los últimos metros.</p>
         </div>
         <div class="tramo-escena" data-entra>
-          <div class="tel"><img src="medios/app-revisa.webp" alt="Pantalla de DINGO con una entrega nueva ya llena" loading="lazy"></div>
+          <div class="tel"><video src="medios/tel-pega.mp4" poster="medios/tel-pega.webp" muted loop playsinline preload="none" aria-label="DINGO llenando una entrega nueva con el mensaje pegado"></video></div>
           <img class="pieza pieza-a" data-flota="0.12" src="medios/pieza-senas.webp" alt="Tarjeta de la app: se llenó con lo que pegaste" loading="lazy">
         </div>
       </article>
@@ -183,13 +200,12 @@
       <article class="tramo tramo-volteado">
         <div class="tramo-texto">
           <h3 data-sube>Te propone el orden de tus entregas.</h3>
-          <p data-entra>Metes las paradas del día, tocas "Sugerir un orden" y las acomoda para que des menos vueltas. Si algo no te cuadra, las mueves tú.</p>
+          <p data-entra>Metes las paradas del día o importas la lista completa, tocas "Sugerir un orden" y las acomoda para que des menos vueltas. Si algo no te cuadra, las mueves tú.</p>
           <p class="antes-despues" data-entra><span><b class="rd-grupo" data-valor="26"></b> min</span><i aria-hidden="true"></i><span class="verde"><b class="rd-grupo" data-valor="22"></b> min</span></p>
           <p class="nota" data-entra>Es lo que calcula la app para las cuatro paradas del ejemplo. Todavía no es un resultado medido en la calle.</p>
         </div>
         <div class="tramo-escena" data-entra>
-          <div class="tel"><img src="medios/app-ruta2.webp" alt="Pantalla Ruta del día con el orden sugerido" loading="lazy"></div>
-          <img class="pieza pieza-b" data-flota="-0.1" src="medios/pieza-ahorro.webp" alt="Tarjeta de la app: ahorras unos 4 minutos y 1.9 kilómetros" loading="lazy">
+          <div class="tel"><video src="medios/tel-ruta.mp4" poster="medios/tel-ruta.webp" muted loop playsinline preload="none" aria-label="La Ruta del día acomodando las paradas con Sugerir un orden"></video></div>
         </div>
       </article>
 
@@ -199,7 +215,7 @@
           <p data-entra>Un mapa te dice nueve minutos. DINGO te dice veinticinco, porque suma lo que esperas en el negocio y lo que tardas en los últimos metros. Así sabes de verdad a qué hora terminas.</p>
         </div>
         <div class="tramo-escena" data-entra>
-          <div class="tel"><img src="medios/app-hoy.webp" alt="Pantalla Hoy de DINGO con el tiempo para terminar" loading="lazy"></div>
+          <div class="tel"><video src="medios/tel-tiempo.mp4" poster="medios/tel-tiempo.webp" muted loop playsinline preload="none" aria-label="DINGO desglosando el tiempo para terminar: espera, trayecto y últimos metros"></video></div>
           <img class="pieza pieza-c" data-flota="0.1" src="medios/pieza-tiempo.webp" alt="Tarjeta de la app: 25 minutos para terminar, con espera, trayecto y últimos metros" loading="lazy">
         </div>
       </article>
@@ -215,11 +231,12 @@
       <h2 class="titular" data-sube>Lo que <span class="ancha">viene.</span></h2>
       <div class="viene-rejilla">
         <div class="viene-grande" data-entra>
-          <h3>Tu equipo comparte cada entrada.</h3>
-          <p>Lo que aprende un repartidor en un lugar, lo saben todos los del mismo negocio la siguiente vez.</p>
+          <h3>Tu recomendación le sirve al que viene atrás.</h3>
+          <p>Lo que guardas de un lugar, por dónde se entra, dónde te paras y qué piden, le va a salir al siguiente repartidor que vaya. Hoy se queda en tu teléfono.</p>
         </div>
-        <div class="viene-chica" data-entra style="--o:1"><h3>Panel para tu negocio</h3><p>Para ver cómo le fue a cada entrega del día.</p></div>
-        <div class="viene-chica" data-entra style="--o:2"><h3>Cobro y corte del día</h3><p>Cuánto cobró cada quien, sin contarlo a mano.</p></div>
+        <div class="viene-chica" data-entra style="--o:1"><h3>Foto y se llena sola</h3><p>Le tomas foto a la etiqueta o al ticket y la entrega queda capturada.</p></div>
+        <div class="viene-chica" data-entra style="--o:2"><h3>Panel para tu negocio</h3><p>Para ver cómo le fue a cada entrega del día.</p></div>
+        <div class="viene-chica" data-entra style="--o:3"><h3>Cobro y corte del día</h3><p>Cuánto cobró cada quien, sin contarlo a mano.</p></div>
       </div>
     </div>
   </section>

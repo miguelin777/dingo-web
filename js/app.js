@@ -235,6 +235,22 @@
     cv.addEventListener('ended', () => cine.classList.remove('sonando'));
   }
 
+  // ---------------------------------------------------------------- teléfonos con video: corren solo mientras se ven
+  const teles = $$('.tel video');
+  if (calma) {
+    teles.forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  } else if (teles.length) {
+    const ve = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }), { threshold: 0.15 });
+    teles.forEach((v) => ve.observe(v));
+  }
+
   // ---------------------------------------------------------------- cursor, botones magnéticos y el marco que se inclina
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calma) {
     const p = $('.cur-punto');
