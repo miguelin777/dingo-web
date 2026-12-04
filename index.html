@@ -45,11 +45,12 @@
         </div>
       </div>
     </div>
-    <div class="escenario aparece-al-cargar" id="escenario" style="--d:520ms">
-      <div class="marco" id="marco-inicio">
-        <video src="medios/problema.mp4" poster="medios/portada-problema.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-      <p class="pie-escena">Situación de ejemplo, sacada del video</p>
+    <div class="vitrina aparece-al-cargar" id="escenario" style="--d:520ms">
+      <div class="tel tel-lado tel-izq" data-flota="0.07"><img src="medios/app-hoy.webp" alt="Pantalla Hoy de DINGO, con el tiempo para terminar"></div>
+      <div class="tel tel-centro"><img src="medios/app-llegada.webp" alt="Pantalla de llegada de DINGO, con el punto de parada y la entrada"></div>
+      <div class="tel tel-lado tel-der" data-flota="-0.07"><img src="medios/app-ruta2.webp" alt="Pantalla Ruta del día de DINGO, con el orden sugerido"></div>
+      <img class="pieza vit-a" data-flota="0.16" src="medios/pieza-tiempo.webp" alt="">
+      <img class="pieza vit-b" data-flota="-0.14" src="medios/pieza-ahorro.webp" alt="">
     </div>
     <div class="cinta-caja" aria-hidden="true">
       <div class="cinta" style="--t:38s">
@@ -63,6 +64,12 @@
   <section class="problema" id="problema">
     <div class="ancho">
       <p class="manifiesto" id="manifiesto">Llegar es fácil. Lo difícil empieza cuando el mapa te suelta frente a una barda. No ves la entrada, en la caseta piden pase, el cliente no contesta y la moto se queda sola a media calle. Y mientras buscas, el reloj no se detiene.</p>
+    </div>
+    <div class="ancho">
+      <figure class="noche" data-entra>
+        <video src="medios/problema.mp4" poster="medios/portada-problema.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption>Situación de ejemplo, sacada del video</figcaption>
+      </figure>
     </div>
     <div class="tarde" id="tarde">
       <div class="ancho tarde-caja">
