@@ -13,8 +13,10 @@
   function partir(el) {
     let i = 0;
     const caja = (h) => `<span class="pw"><span style="--i:${i++}">${h}</span></span>`;
+    const palabras = (t) => t.trim().split(/\s+/).filter(Boolean);
+    // Las frases con acento también se parten por palabra, para que puedan bajar de renglón en celular.
     el.innerHTML = [...el.childNodes]
-      .map((n) => (n.nodeType === 3 ? n.textContent.trim().split(/\s+/).filter(Boolean).map(caja).join(' ') : caja(n.outerHTML)))
+      .map((n) => (n.nodeType === 3 ? palabras(n.textContent).map(caja).join(' ') : n.children.length ? caja(n.outerHTML) : palabras(n.textContent).map((w) => caja(`<span class="${n.className}">${w}</span>`)).join(' ')))
       .join(' ');
   }
   $$('.sube-al-cargar, [data-sube]').forEach(partir);
