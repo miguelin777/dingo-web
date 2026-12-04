@@ -286,3 +286,71 @@ body.de-dia .reloj:not(.bien):not(.tarde) { background: rgba(14, 17, 22, 0.06); 
   .pegado { position: static; height: auto; padding: 5rem 0; }
   .pasos-lista span { max-height: none; opacity: 1; }
 }
+
+
+/* ============================================================ TEMA BLANCO (2026-12-03)
+   Todo en blanco, con azul para el mapa y verde para los últimos metros. El acento ya no es una
+   itálica: es la misma letra, más ancha (el eje de ancho de Archivo). */
+body { background: var(--niebla); }
+main { background: var(--papel); }
+.ancha { font-stretch: 122%; font-weight: 760; letter-spacing: -0.055em; color: var(--azul); }
+.ancha.v { color: var(--verde); }
+@keyframes ensancha { from { font-stretch: 62%; font-weight: 400; } to { font-stretch: 122%; font-weight: 760; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sube-al-cargar .ancha { animation: ensancha 1.5s var(--sale) both; animation-delay: calc(var(--d, 0ms) + 620ms); }
+}
+
+/* inicio */
+.inicio { background: radial-gradient(90% 60% at 82% 0%, #e6efff 0%, rgba(255, 255, 255, 0) 62%), var(--papel); color: var(--tinta); padding-top: clamp(6rem, 13vh, 9rem); gap: clamp(2rem, 5vh, 3.5rem); justify-content: flex-start; }
+.inicio-arriba { display: grid; gap: clamp(1.2rem, 3vh, 2rem); }
+.inicio .titular.gigante { font-size: clamp(3rem, 8.8vw, 9rem); line-height: 0.9; max-width: 11.5em; }
+.inicio-pie { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+.inicio .aviso { color: var(--gris); }
+.inicio .bajada { color: #3a4252; }
+.inicio .enlace { color: var(--tinta); }
+.escenario { width: min(1400px, 100% - var(--lado) * 2); margin-inline: auto; }
+.marco { transform: scale(var(--esc, 1)); transform-origin: 50% 0; transition: none; border-radius: clamp(20px, 3vw, 40px); box-shadow: 0 1px 3px rgba(10, 20, 45, 0.1), 0 50px 90px -40px rgba(10, 20, 45, 0.55); }
+.marco-claro { transform: none; }
+.pie-escena { color: var(--gris); text-align: left; margin-top: 1rem; }
+.cinta-caja { border-top-color: var(--linea); margin-top: clamp(1rem, 4vh, 3rem); }
+.fila span { color: var(--tinta); }
+.contorno { --t: var(--tinta); color: var(--papel) !important; }
+
+/* el problema */
+.problema { color: var(--tinta); }
+.tarde { background: radial-gradient(80% 110% at 50% 0%, rgba(229, 72, 77, calc(var(--rojez, 0) * 0.16)) 0%, rgba(255, 255, 255, 0) 62%); }
+.tarde-reloj { color: #fff; }
+.tarde-titulo { color: var(--rojo); }
+.tarde-sub { color: var(--tinta); }
+.tarde .fuente { color: var(--gris); }
+.tarde .fuente a { color: var(--tinta); }
+
+/* lo que falta */
+.falta { padding: clamp(3rem, 9vh, 6rem) 0 clamp(5rem, 13vh, 8rem); }
+.cita { font-family: Archivo, sans-serif; font-weight: 640; font-stretch: 96%; font-size: clamp(1.7rem, 4vw, 3.4rem); line-height: 1.06; letter-spacing: -0.038em; max-width: 20em; text-wrap: balance; padding-left: clamp(1rem, 2.4vw, 2rem); border-left: 6px solid var(--azul); }
+.falta .fuente { margin-top: 1.4rem; padding-left: calc(clamp(1rem, 2.4vw, 2rem) + 6px); }
+
+/* los datos */
+.datos { background: var(--niebla); color: var(--tinta); }
+.cifras li { border-top-color: var(--linea); }
+.cifra-lugar, .cifra-num i { color: var(--azul); }
+.cifra-que { color: #3a4252; }
+.cifra-fuente, .datos .nota { color: var(--gris); }
+
+/* mismo lugar */
+.amanece { background: var(--niebla); height: 170svh; }
+.amanece-a { color: var(--gris-claro); }
+
+/* pie */
+.pie { background: var(--niebla); }
+.pie-fijo { background: radial-gradient(110% 90% at 50% 100%, #dfeaff 0%, var(--niebla) 62%); color: var(--tinta); }
+.pie-arriba ul { color: var(--gris); }
+.cur-punto { background: var(--tinta); mix-blend-mode: normal; }
+.cur-aro { border-color: rgba(14, 17, 22, 0.4); mix-blend-mode: normal; }
+.grano { opacity: 0.035; }
+
+@media (max-width: 860px) {
+  .inicio .titular.gigante { font-size: clamp(2.9rem, 13.5vw, 4.4rem); }
+  .inicio-pie { align-items: start; }
+  .marco { transform: none; }
+}

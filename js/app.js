@@ -133,7 +133,9 @@
     const dia = calma ? (ra.top < vh * 0.4 ? 1 : 0) : clamp(-ra.top / Math.max(1, (ra.height - vh) * 0.72));
     raiz.style.setProperty('--dia', dia.toFixed(3));
     const finMain = principal.getBoundingClientRect().bottom;
-    document.body.classList.toggle('de-dia', dia > 0.55 && finMain > 70);
+    void finMain;
+    const esc = document.getElementById('escenario');
+    if (esc) raiz.style.setProperty('--esc', lerp(0.86, 1, clamp((vh * 1.02 - esc.getBoundingClientRect().top) / (vh * 0.7))).toFixed(3));
     // el manifiesto
     if (palabras.length) {
       const r = man.getBoundingClientRect();

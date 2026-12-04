@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DINGO, la app de los últimos 50 metros</title>
 <meta name="description" content="El mapa dice que llegaste. DINGO te dice por dónde entras, dónde te paras, cuánto te falta y dónde entregas.">
-<meta name="theme-color" content="#060b18">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="DINGO, la app de los últimos 50 metros">
 <meta property="og:description" content="El mapa dice que llegaste. Tú no. DINGO te lleva hasta la puerta.">
 <meta property="og:image" content="https://miguelin777.github.io/dingo-web/medios/portada-dia.jpg">
@@ -13,12 +13,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="medios/perro.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body class="de-noche">
+<body class="de-dia">
 
 <div class="ruta" aria-hidden="true"><div class="ruta-linea"></div><img class="ruta-perro" src="medios/perro.svg" alt=""></div>
 
@@ -37,22 +34,22 @@
 <main>
   <!-- ============ INICIO ============ -->
   <section class="inicio" id="inicio">
-    <div class="ancho inicio-rejilla">
-      <div class="inicio-texto">
-        <p class="aviso aparece-al-cargar" style="--d:80ms"><i class="punto"></i>Si repartes, ya te pasó</p>
-        <h1 class="titular gigante sube-al-cargar" style="--d:160ms">El mapa dice que llegaste. <span class="serif">Tú no.</span></h1>
+    <div class="ancho inicio-arriba">
+      <p class="aviso aparece-al-cargar" style="--d:80ms"><i class="punto"></i>Si repartes, ya te pasó</p>
+      <h1 class="titular gigante sube-al-cargar" style="--d:160ms">El mapa dice que llegaste. <span class="ancha">Tú no.</span></h1>
+      <div class="inicio-pie">
         <p class="bajada aparece-al-cargar" style="--d:720ms">DINGO es la app de los últimos 50 metros: lo que pasa entre que el mapa te suelta y la puerta se abre.</p>
         <div class="acciones aparece-al-cargar" style="--d:860ms">
           <a class="boton" href="#video" data-magnetic>Ver el video</a>
           <a class="enlace" href="#pasos">Cómo te lleva hasta la puerta</a>
         </div>
       </div>
-      <div class="inicio-escena aparece-al-cargar" style="--d:520ms">
-        <div class="marco" id="marco-inicio">
-          <video src="medios/problema.mp4" poster="medios/portada-problema.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        </div>
-        <p class="pie-escena">Situación de ejemplo, sacada del video</p>
+    </div>
+    <div class="escenario aparece-al-cargar" id="escenario" style="--d:520ms">
+      <div class="marco" id="marco-inicio">
+        <video src="medios/problema.mp4" poster="medios/portada-problema.jpg" autoplay muted loop playsinline preload="metadata"></video>
       </div>
+      <p class="pie-escena">Situación de ejemplo, sacada del video</p>
     </div>
     <div class="cinta-caja" aria-hidden="true">
       <div class="cinta" style="--t:38s">
@@ -77,10 +74,18 @@
     </div>
   </section>
 
+  <!-- ============ LO QUE FALTA ============ -->
+  <section class="falta">
+    <div class="ancho">
+      <p class="cita" data-sube>Quien reparte por su cuenta trabaja con poco acceso a herramientas de ruteo y a lugares seguros para estacionarse.</p>
+      <p class="fuente" data-entra>Así describe el problema la <a href="https://ctl.mit.edu/mit-ctl-informal-logistics-initiative" target="_blank" rel="noopener">iniciativa de logística informal del MIT</a>. DINGO es nuestra respuesta para ese último tramo. No es un proyecto del MIT.</p>
+    </div>
+  </section>
+
   <!-- ============ LOS DATOS ============ -->
   <section class="datos" id="datos">
     <div class="ancho">
-      <h2 class="titular" data-sube>Lo mismo, medido de <span class="serif">tres formas.</span></h2>
+      <h2 class="titular" data-sube>Lo mismo, medido de <span class="ancha">tres formas.</span></h2>
       <ul class="cifras">
         <li data-entra>
           <p class="cifra-lugar">Seattle</p>
@@ -119,7 +124,7 @@
     <div class="pegado">
       <div class="ancho pasos-rejilla">
         <div class="pasos-texto">
-          <h2 class="titular">Los últimos <span class="serif">50 metros,</span> paso por paso.</h2>
+          <h2 class="titular">Los últimos <span class="ancha v">50 metros,</span> paso por paso.</h2>
           <ol class="pasos-lista" id="pasos-lista">
             <li data-t="0.02"><b>Por dónde entras</b><span>La entrada buena y lo que piden para pasar: caseta, registro, identificación.</span></li>
             <li data-t="0.26"><b>Dónde te paras</b><span>Un punto para dejar la moto que ya quedó guardado de la vez anterior.</span></li>
@@ -141,7 +146,7 @@
   <!-- ============ EL VIDEO ============ -->
   <section class="video" id="video">
     <div class="ancho">
-      <h2 class="titular" data-sube>Míralo en <span class="serif">un minuto.</span></h2>
+      <h2 class="titular" data-sube>Míralo en <span class="ancha">un minuto.</span></h2>
       <div class="cine abre" id="cine">
         <video id="cine-video" playsinline preload="none" poster="medios/mock-portada.webp" data-h="medios/dingo.mp4" data-v="medios/dingo-vertical.mp4" data-ph="medios/mock-portada.webp" data-pv="medios/portada-vertical.jpg"></video>
         <button class="cine-play" id="cine-play" type="button" data-magnetic aria-label="Reproducir el video con sonido">
@@ -155,7 +160,7 @@
   <!-- ============ TU DÍA ============ -->
   <section class="dia" id="dia">
     <div class="ancho">
-      <h2 class="titular" data-sube>Y te ayuda con <span class="serif">el día completo.</span></h2>
+      <h2 class="titular" data-sube>Y te ayuda con <span class="ancha v">el día completo.</span></h2>
 
       <article class="tramo">
         <div class="tramo-texto">
@@ -200,7 +205,7 @@
   <section class="viene" id="viene">
     <div class="ancho">
       <p class="en-obra" data-entra><i class="punto punto-gris"></i>En desarrollo, todavía no está en la app</p>
-      <h2 class="titular" data-sube>Lo que <span class="serif">viene.</span></h2>
+      <h2 class="titular" data-sube>Lo que <span class="ancha">viene.</span></h2>
       <div class="viene-rejilla">
         <div class="viene-grande" data-entra>
           <h3>Tu equipo comparte cada entrada.</h3>
@@ -219,7 +224,7 @@
       <p class="renglon renglon-verde" data-cruza="1">Hasta la puerta. Hasta la puerta.</p>
     </div>
     <div class="ancho cierre-caja">
-      <h2 class="titular" data-sube>Hecha en Querétaro, para quien <span class="serif">entrega.</span></h2>
+      <h2 class="titular" data-sube>Hecha en Querétaro, para quien <span class="ancha v">entrega.</span></h2>
       <p class="bajada" data-entra>DINGO está en pruebas. Las pantallas que ves traen datos de ejemplo.</p>
       <a class="boton" href="#video" data-magnetic data-entra style="--o:1">Volver a ver el video</a>
     </div>
@@ -236,7 +241,7 @@
         <li>Tomas de calle del video: Mixkit.</li>
       </ul>
     </div>
-    <img class="pie-logo" src="medios/logo-claro.svg" alt="DINGO">
+    <img class="pie-logo" src="medios/logo.svg" alt="DINGO">
   </div>
 </footer>
 
